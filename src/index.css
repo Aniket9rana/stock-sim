@@ -1,0 +1,529 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════
+   NEXUSPRO — Apple-Premium Dark Terminal
+   Frosted glass · Soft depth · Rounded containers
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Base & Surface ─── */
+  --bg-void: #09090B;
+  --bg-panel: #121215;
+  --bg-hover: #1A1A1E;
+  --bg-active: #222226;
+  --bg-elevated: #18181C;
+
+  /* ─── Typography ─── */
+  --text-primary: #F5F5F5;
+  --text-secondary: #8B8B96;
+  --text-muted: #52525A;
+  --text-dim: #3A3A42;
+
+  /* ─── Trading Accents ─── */
+  --accent-up: #00F0FF;
+  --accent-up-dim: rgba(0, 240, 255, 0.10);
+  --accent-up-glow: rgba(0, 240, 255, 0.25);
+  --accent-down: #FF2A55;
+  --accent-down-dim: rgba(255, 42, 85, 0.10);
+  --accent-down-glow: rgba(255, 42, 85, 0.25);
+  --accent-action: #4A3AFF;
+  --accent-action-dim: rgba(74, 58, 255, 0.10);
+  --accent-action-glow: rgba(74, 58, 255, 0.25);
+  --accent-amber: #F59E0B;
+  --accent-amber-dim: rgba(245, 158, 11, 0.10);
+
+  /* ─── Glass & Borders ─── */
+  --glass-bg: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-highlight: rgba(255, 255, 255, 0.09);
+  --border-hairline: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.12);
+
+  /* ─── Apple-style Shadows ─── */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.2);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.4), 0 8px 32px rgba(0,0,0,0.3), 0 16px 48px rgba(0,0,0,0.15);
+  --shadow-widget: 0 2px 6px rgba(0,0,0,0.25), 0 8px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.05);
+  --shadow-glow-cyan: 0 0 20px rgba(0, 240, 255, 0.15), 0 0 40px rgba(0, 240, 255, 0.05);
+  --shadow-glow-crimson: 0 0 20px rgba(255, 42, 85, 0.15), 0 0 40px rgba(255, 42, 85, 0.05);
+
+  /* ─── Font Stacks ─── */
+  --font-display: 'Space Grotesk', -apple-system, sans-serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  /* ─── Radii ─── */
+  --radius-widget: 14px;
+  --radius-card: 12px;
+  --radius-button: 10px;
+  --radius-input: 8px;
+  --radius-pill: 100px;
+  --radius-sm: 6px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESETS & BASE
+   ═══════════════════════════════════════════════════════ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCROLLBAR — Thin, rounded, Apple-style
+   ═══════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  background: rgba(255, 255, 255, 0.12); 
+  border-radius: 100px; 
+}
+::-webkit-scrollbar-thumb:hover { 
+  background: rgba(255, 255, 255, 0.2); 
+}
+
+/* ═══════════════════════════════════════════════════════
+   APPLE WIDGET — The core card component
+   Frosted glass, rounded, layered shadows, top highlight
+   ═══════════════════════════════════════════════════════ */
+
+.apple-widget {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 36, 0.85) 0%,
+    rgba(18, 18, 21, 0.92) 100%
+  );
+  backdrop-filter: blur(8px) saturate(1.1);
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-widget);
+  box-shadow: var(--shadow-widget);
+  position: relative;
+  overflow: hidden;
+  transition: all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Subtle top highlight edge — gives that Apple "lit from above" feel */
+.apple-widget::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.apple-widget:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-widget), 0 0 0 1px rgba(255,255,255,0.03);
+  transform: translateY(-1px);
+}
+
+/* Compact variant — less padding, for dense areas */
+.apple-widget-compact {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 32, 0.8) 0%,
+    rgba(16, 16, 20, 0.88) 100%
+  );
+  backdrop-filter: blur(6px) saturate(1.1);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.apple-widget-compact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 10%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 90%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Glass panel — legacy compat, maps to apple-widget */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 36, 0.85) 0%,
+    rgba(18, 18, 21, 0.92) 100%
+  );
+  backdrop-filter: blur(8px) saturate(1.1);
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-widget);
+  box-shadow: var(--shadow-widget);
+  transition: border-color 250ms ease;
+}
+.glass-panel:hover {
+  border-color: var(--border-hover);
+}
+
+/* ═══════════════════════════════════════════════════════
+   APPLE PILL BUTTONS — Rounded, soft, premium
+   ═══════════════════════════════════════════════════════ */
+
+.apple-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-button);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+  position: relative;
+  overflow: hidden;
+}
+.apple-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
+  transform: scale(1.02);
+}
+.apple-btn:active {
+  transform: scale(0.98);
+}
+.apple-btn.active {
+  background: var(--accent-up-dim);
+  border-color: rgba(0, 240, 255, 0.2);
+  color: var(--accent-up);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════════
+   APPLE SEGMENT CONTROL — Rounded pill tabs
+   ═══════════════════════════════════════════════════════ */
+
+.apple-segment {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-button);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.apple-segment-item {
+  flex: 1;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.apple-segment-item:hover {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+}
+.apple-segment-item.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ═══════════════════════════════════════════════════════
+   APPLE METRIC CARD — Small stat widget
+   ═══════════════════════════════════════════════════════ */
+
+.apple-metric {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-card);
+  padding: 10px 12px;
+  position: relative;
+  overflow: hidden;
+  transition: all 200ms ease;
+}
+.apple-metric::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.06) 50%, transparent 80%);
+  pointer-events: none;
+}
+.apple-metric:hover {
+  border-color: rgba(255, 255, 255, 0.10);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ═══════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════ */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeInUp 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in { animation: scaleIn 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+/* Live dot pulse — cyan, Apple style softer */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 6px var(--accent-up-glow); }
+  50% { opacity: 0.3; transform: scale(0.7); box-shadow: 0 0 12px var(--accent-up-dim); }
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-up);
+  animation: livePulse 2s ease-in-out infinite;
+  box-shadow: 0 0 6px var(--accent-up-glow);
+}
+
+@keyframes pricePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.price-pulse { animation: pricePulse 1.2s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.02) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ─── Price tick flash ─── */
+@keyframes flashCyan {
+  0% { background-color: rgba(0, 240, 255, 0.08); }
+  100% { background-color: transparent; }
+}
+@keyframes flashCrimson {
+  0% { background-color: rgba(255, 42, 85, 0.08); }
+  100% { background-color: transparent; }
+}
+.flash-up { animation: flashCyan 400ms ease-out; }
+.flash-down { animation: flashCrimson 400ms ease-out; }
+
+@keyframes textFlashCyan {
+  0% { color: var(--accent-up); text-shadow: 0 0 8px var(--accent-up-glow); }
+  100% { text-shadow: none; }
+}
+@keyframes textFlashCrimson {
+  0% { color: var(--accent-down); text-shadow: 0 0 8px var(--accent-down-glow); }
+  100% { text-shadow: none; }
+}
+.flash-bullish { animation: textFlashCyan 500ms ease-out; }
+.flash-bearish { animation: textFlashCrimson 500ms ease-out; }
+
+/* Ticker tape scroll */
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-scroll {
+  animation: tickerScroll 60s linear infinite;
+}
+.ticker-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* ═══════════════════════════════════════════════════════
+   INTERACTIVE ELEMENTS
+   ═══════════════════════════════════════════════════════ */
+
+button, a, input, select {
+  transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ═══════════════════════════════════════════════════════
+   DATA TABLES — Apple-refined
+   ═══════════════════════════════════════════════════════ */
+
+table { border-collapse: separate; border-spacing: 0; width: 100%; }
+thead th {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-hairline);
+  position: sticky;
+  top: 0;
+  background: rgba(18, 18, 21, 0.95);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background-color 150ms ease;
+}
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+tbody td {
+  padding: 6px 10px;
+  font-size: 10px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FORM ELEMENTS — Apple-rounded
+   ═══════════════════════════════════════════════════════ */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6B5BFF, #4A3AFF);
+  box-shadow: 0 2px 8px rgba(74, 58, 255, 0.4), 0 0 0 2px rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: linear-gradient(135deg, #8B7BFF, #6B5BFF);
+  box-shadow: 0 2px 12px rgba(74, 58, 255, 0.6), 0 0 0 2px rgba(255,255,255,0.15);
+  transform: scale(1.15);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; }
+
+/* Apple-style text input */
+.input-terminal {
+  width: 100%;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-input);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 200ms ease;
+}
+.input-terminal::placeholder {
+  color: var(--text-muted);
+}
+.input-terminal:focus {
+  border-color: rgba(74, 58, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(74, 58, 255, 0.12), 0 0 12px rgba(74, 58, 255, 0.06);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ═══════════════════════════════════════════════════════
+   PRICE TICKER
+   ═══════════════════════════════════════════════════════ */
+
+.price-ticker {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: -0.02em;
+}
+
+/* ═══════════════════════════════════════════════════════
+   NOISE TEXTURE — Very subtle
+   ═══════════════════════════════════════════════════════ */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.008;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════ */
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+.tracking-terminal { letter-spacing: 0.04em; }
+.tracking-tight { letter-spacing: -0.02em; }
+
+/* Apple-style subtle separator */
+.apple-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 30%, rgba(255,255,255,0.06) 70%, transparent 100%);
+}
